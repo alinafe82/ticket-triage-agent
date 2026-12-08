@@ -2,7 +2,7 @@
 
 ## Required checks
 
-Python 3.10 and 3.13 tests, Ruff format/lint, mypy, package integrity, and Docker build.
+Python 3.11 and 3.13 tests, Ruff format/lint, mypy, package integrity, and Docker build.
 
 All workflows use explicit token permissions, bounded runtimes, concurrency controls, and
 immutable commit pins for external actions where actions are used.

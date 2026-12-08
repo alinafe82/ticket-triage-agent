@@ -3,7 +3,7 @@ name = "ticket-triage-agent"
 version = "0.2.0"
 description = "Internal ticket triage API with deterministic routing and optional LLM summaries"
 readme = "README.md"
-requires-python = ">=3.10"
+requires-python = ">=3.11"
 dependencies = [
     "fastapi>=0.104.0",
     "uvicorn[standard]>=0.24.0",
@@ -31,6 +31,9 @@ dev = [
     "bandit>=1.8,<2",
 ]
 
+[tool.uv]
+constraint-dependencies = ["black>=26.10.1", "filelock>=4.2.1", "virtualenv>=21.14.9"]
+
 [tool.ruff]
 line-length = 100
 
@@ -39,7 +42,7 @@ select = ["E", "F", "B", "I", "UP"]
 ignore = ["E501"]
 
 [tool.mypy]
-python_version = "3.10"
+python_version = "3.11"
 strict = false
 warn_unused_configs = true
 warn_redundant_casts = true
@@ -79,7 +82,7 @@ exclude_lines = [
 
 [tool.black]
 line-length = 100
-target-version = ["py310"]
+target-version = ["py311"]
 
 [tool.isort]
 profile = "black"
