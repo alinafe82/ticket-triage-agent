@@ -55,6 +55,7 @@ app = FastAPI(
     version=settings.app_version,
     description="Hybrid ML + LLM ticket routing and response generation service",
     lifespan=lifespan,
+    responses={400: {"description": "Malformed request body"}},
     docs_url="/docs" if docs_enabled else None,
     redoc_url="/redoc" if docs_enabled else None,
     openapi_url="/openapi.json" if docs_enabled else None,
@@ -172,7 +173,10 @@ async def validation_exception_handler(request: Request, exc: RequestValidationE
         status_code=status.HTTP_422_UNPROCESSABLE_CONTENT,
         content={
             "error": "Validation error",
-            "detail": exc.errors(),
+            "detail": [
+                {key: value for key, value in error.items() if key not in {"input", "ctx"}}
+                for error in exc.errors()
+            ],
             "correlation_id": correlation_id,
         },
     )
